@@ -137,25 +137,30 @@ header{border-bottom:0}
 <div class="courseHead"><h2 id="courseTitle">依預估療程回推準備金</h2><form method="dialog"><button>返回試算</button></form></div>
 <p>填入醫師告知的預計期間。下列預填數字都是可修改的家庭收支假設，金額單位為新臺幣元。</p>
 <div class="courseFields">
-<label>預估療程天數<input id="courseDays" type="number" value="90" min="1" max="365"></label>
+<label>預估療程（年，可填小數）<input id="courseYears" type="number" value="2" min="0" max="100" step="any"></label>
 <label>手上可用資金<input id="courseCash" type="number" value="15000" min="0"></label>
 <label>希望保留餘額<input id="courseReserve" type="number" value="2000" min="0"></label>
-<label>每隔幾天付款<input id="courseInterval" type="number" value="30" min="1" max="365"></label>
+<label>每隔幾天付款<input id="courseInterval" type="number" value="30" min="1" max="36500"></label>
 <label>每次付款金額<input id="courseFee" type="number" value="8000" min="0"></label></div>
 <p>固定付款從第一個間隔期末開始。每隔 30 天即在第 30、60、90 天付款；無固定付款可填 0 元。</p>
 <h3>其他預計付款與理賠</h3><div id="courseEvents"></div><button id="courseAdd">新增一筆收支</button>
 <div id="courseResult" role="status" aria-live="polite"></div>
-<small>從療程第 1 天算到預計末日，最多 365 天。理賠填家裡實際可動用的預估日。同日收支按日終合計。</small></dialog>
+<small>每年按 365 天換算，四捨五入至整天，從療程第 1 天逐日試算。理賠填家裡實際可動用的預估日。同日收支按日終合計。</small></dialog>
 <dialog id="proof" aria-labelledby="evidenceTitle"><h3 id="evidenceTitle" tabindex="-1"></h3><div id="evidence"></div><form method="dialog"><button>返回試算</button></form></dialog><script>const isRedacted=false;const demo=[[["train",1350]],[],[["family",1350]],[],[["family",1350]],[],[],[],[],[["family",1350]],[],[["family",1350]],[],[],[],[],[["family",1350]],[],[["family",1350]],[],[],[],[],[["family",1350]],[],[["family",1350]],[],[["medical",115000],["train",1350]],[],[],[["train",1350],["hotel",1000]],[["reg",100],["train",1350]],[],[],[],[],[],[],[],[["claim",-42000]],[],[],[],[],[],[],[],[["pair",6000]],[],[],[],[],[],[],[],[],[],[],[],[],[["train",1350],["hotel",1000]],[["reg",100],["train",1350]],[],[],[],[],[],[],[],[["collection",80000]],[],[["family",1350]],[],[["family",1350]],[],[],[],[],[["family",1350]],[],[["family",1350]],[],[],[],[["medical",70000],["train",1350]],[],[],[],[],[["claim",-65000]],[],[],[["train",1350],["hotel",1000]],[["reg",100],["train",1350]],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[["train",1350],["hotel",1000]],[["reg",100],["train",1350]],[],[],[],[],[],[["medical",76000]],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[["train",1350],["hotel",1000]],[["reg",100],["train",1350]],[],[],[["medical",-1600]],[],[],[],[],[],[],[],[["family",1350]],[],[["family",1350]],[],[],[],[],[["family",1350]],[],[["family",1350]],[],[],[],[["medical",110000],["train",1350]],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[["claim",-72000]],[],[],[],[],[],[],[],[],[],[],[["train",1350],["hotel",1000]],[["reg",100],["train",1350]],[],[],[],[],[],[],[["medical",125000]],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[["claim",-65000]],[],[],[],[],[["train",1350],["hotel",1000]],[["reg",100],["train",1350]],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[["train",1350],["hotel",1000]],[["reg",100],["train",1350]],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[["train",1350],["hotel",1000]],[["reg",100],["train",1350]],[],[],[],[],[],[],[],[],[],[],[],[],[["medical",149000],["train",1350]],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[["train",1350],["hotel",1000]],[["reg",100],["train",1350]],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[["train",1350],["hotel",1000]],[["reg",100],["train",1350]],[],[],[],[],[],[],[],[],[],[],[],[]];
 function simulate(days,u,L,options,shock=0,shockDay=217){let raw=u,funded=Math.max(u,L),cost=0,paid=Math.max(0,L-u),path=[],plan=[],loss=0,K=L;if(paid)plan.push({d:0,amount:paid,before:u,after:funded});for(let i=0;i<days.length;i++){let entries=days[i].filter(t=>!options||options[t[0]]!==false);let net=entries.reduce((s,t)=>s+t[1],0)+(i+1===shockDay?shock:0);raw-=net;funded-=net;cost+=net;K=Math.max(K,L+cost);let amount=Math.max(0,L-funded);if(amount){plan.push({d:i+1,amount,before:funded,after:L});funded+=amount;paid+=amount}path.push({d:i+1,raw,funded,amount,entries});}return {K,plan,paid,path}}
 function relativeDay(d) {
   return d === 0 ? '期初' : '第 '+d+' 天（約 '+(d * 12 / 365).toFixed(1)+' 個月）';
 }
+function courseDaysFromYears(years) {
+  const days = Math.round(years * 365);
+  if (!Number.isFinite(years) || days < 1 || years > 100) throw Error('請填有效的療程年數，例如 1.5；換算後至少一天，最多 100 年。');
+  return days;
+}
 function estimateCourse(duration, cash, reserve, interval, fee, events) {
   const inRange = (v, min, max) => Number.isSafeInteger(v) && v >= min && v <= max;
-  if (!inRange(duration,1,365) || !inRange(interval,1,365)) throw Error('療程天數和固定付款間隔請填 1 至 365 的整數。');
+  if (!inRange(duration,1,36500) || !inRange(interval,1,36500)) throw Error('療程日數與固定付款間隔須為 1 至 36,500 天的整數。');
   if (![cash,reserve,fee].every(v => inRange(v,0,999999999))) throw Error('資金、保留餘額及每次費用請填 0 至 999,999,999 的整數。');
-  if (!events.every(e => inRange(e.day,1,9999) && inRange(e.amount,0,999999999) && ['claim','expense'].includes(e.type))) throw Error('每筆收支都要有日序（1 至 9,999）和有效的非負整數金額。');
+  if (!events.every(e => inRange(e.day,1,36500) && inRange(e.amount,0,999999999) && ['claim','expense'].includes(e.type))) throw Error('每筆收支都要有日序（1 至 36,500）和有效的非負整數金額。');
   const days = Array.from({length: duration}, () => []);
   for (let day = interval; day <= duration; day += interval) {
     if (fee) days[day - 1].push(['medical', fee]);
@@ -331,7 +336,7 @@ const courseDialog=el('courseDialog');
 function addCourseEvent(type, day, amount){
   const row=document.createElement('div');
   row.className='courseEvent';
-  row.innerHTML='<label>收支類型<select><option value="expense">付款</option><option value="claim">理賠入帳</option></select></label><label>第幾天<input type="number" min="1" max="9999"></label><label>金額（元）<input type="number" min="0" max="999999999"></label><button aria-label="移除這筆收支">移除</button>';
+  row.innerHTML='<label>收支類型<select><option value="expense">付款</option><option value="claim">理賠入帳</option></select></label><label>第幾天<input type="number" min="1" max="36500"></label><label>金額（元）<input type="number" min="0" max="999999999"></label><button aria-label="移除這筆收支">移除</button>';
   row.querySelector('select').value=type;
   const [date, money]=row.querySelectorAll('input');
   date.value=day; money.value=amount;
@@ -341,14 +346,15 @@ function addCourseEvent(type, day, amount){
 function updateCourse(){
   const out=el('courseResult');
   try{
-    const [duration,cash,reserve,interval,fee]=['courseDays','courseCash','courseReserve','courseInterval','courseFee'].map(id=>el(id).valueAsNumber);
+    const [years,cash,reserve,interval,fee]=['courseYears','courseCash','courseReserve','courseInterval','courseFee'].map(id=>el(id).valueAsNumber);
+    const duration=courseDaysFromYears(years);
     const events=Array.from(el('courseEvents').children,row=>{
       const [date,money]=row.querySelectorAll('input');
       return {type:row.querySelector('select').value,day:date.valueAsNumber,amount:money.valueAsNumber};
     });
     const result=estimateCourse(duration,cash,reserve,interval,fee,events), first=result.plan[0];
     const outside=events.filter(e=>e.day>duration).length;
-    out.innerHTML='<strong>期初需備 '+fmt(result.K)+' 元</strong><p>試算至第 '+duration+' 天。以手上 '+fmt(cash)+' 元，'+(first?relativeDay(first.d)+'首次需補 '+fmt(first.amount)+' 元。':'期間內無須補款。')+'</p>若希望一次備齊，現在還差 '+fmt(Math.max(0,result.K-cash))+' 元。'+(outside?'<p>有 '+outside+' 筆在療程結束後，本次未計入。</p>':'');
+    out.innerHTML='<strong>期初需備 '+fmt(result.K)+' 元</strong><p>療程 '+years+' 年，按 '+fmt(duration)+' 天試算。以手上 '+fmt(cash)+' 元，'+(first?relativeDay(first.d)+'首次需補 '+fmt(first.amount)+' 元。':'期間內無須補款。')+'</p>若希望一次備齊，現在還差 '+fmt(Math.max(0,result.K-cash))+' 元。'+(outside?'<p>有 '+outside+' 筆在療程結束後，本次未計入。</p>':'');
   }catch(error){out.textContent=error.message}
 }
 function openCourse(){updateCourse();courseDialog.showModal()}

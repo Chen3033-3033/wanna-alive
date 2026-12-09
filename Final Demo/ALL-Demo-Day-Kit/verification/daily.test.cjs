@@ -24,7 +24,18 @@ test('以療程末日為界，當天入帳納入，期後入帳不提前認列',
   const events = [{day:30,type:'claim',amount:5000}];
   assert.equal(estimate(30,0,2000,30,8000,events).K,5000);
   assert.equal(estimate(30,0,2000,30,8000,[{...events[0],day:31}]).K,10000);
-  assert.throws(() => estimate(366,0,0,30,0,[]));
+  assert.throws(() => estimate(36501,0,0,30,0,[]));
+});
+
+test('以年輸入療程，保留末日交易及跨年費用', () => {
+  const days = vm.runInNewContext(functions + '\ncourseDaysFromYears');
+  const estimate = vm.runInNewContext(functions + '\nestimateCourse');
+  assert.equal(days(1.5),548);
+  assert.equal(days(2),730);
+  for (const bad of [NaN,0,-1,101]) assert.throws(() => days(bad));
+  // 兩筆年末各付 8,000，第二年最後一天入帳 5,000，另保留 2,000。
+  assert.equal(estimate(days(2),0,2000,365,8000,[{day:730,type:'claim',amount:5000}]).K,13000);
+  assert.equal(estimate(days(2),0,2000,365,8000,[{day:731,type:'claim',amount:5000}]).K,18000);
 });
 
 test('治療日序換算為一位小數的近似月數', () => {
