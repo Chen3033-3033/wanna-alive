@@ -6,5 +6,13 @@
     "scope": "poc",
     "status": "complete",
     "request": "8172e13d"
+  },
+  {
+    "uuid": "01a25a2a-572a-7746-8586-1241785c4099",
+    "slug": "bilingual-demo",
+    "dirName": "261209-bilingual-demo",
+    "scope": "poc",
+    "status": "in-flight",
+    "request": "f4c632b0"
   }
 ]

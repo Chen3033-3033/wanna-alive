@@ -1,5 +1,9 @@
 # 新版逐日模型驗證
 
+## 中英文操作
+
+使用具 Playwright 與 Edge 的環境，在展示包根目錄執行 `node verification/bilingual.cjs`。若 Playwright 安裝於其他位置，可用 `PLAYWRIGHT_MODULE` 指定模組路徑。此測試在 1280 × 720、100% 縮放下離線開啟本機 HTML，使用合成資料核對語言偏好、五個頁籤、策略切換、療程輸入、交易與匯入明細。英語母語者的實際操作回饋另待蒐集。
+
 ## 可重現的手算案例
 
 在展示包根目錄執行 `node --test verification/daily.test.cjs`。測試直接讀取同包 ALL-Demo.html 中的逐日模型與家長案例。
