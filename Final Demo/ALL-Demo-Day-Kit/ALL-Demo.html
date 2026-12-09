@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>家庭現金流｜ALL 首年試算</title>
+  <style>:root{color:#1c3036;background:#f6f5f0;font:16px/1.55 'Microsoft JhengHei','Noto Sans TC',system-ui,sans-serif;--line:#d5ddd9;--surface:#fff;--dark:#10333a;--teal:#086958;--muted:#52676a;--rust:#a43c28;--ink:#1c3036}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}a{color:inherit}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #3c9e88;outline-offset:3px}[hidden]{display:none!important}.shell{max-width:1336px;margin:auto;padding:0 38px}.mast{background:#fdfdfa;border-bottom:1px solid var(--line)}.mast-inner{display:flex;justify-content:space-between;align-items:center;min-height:65px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;text-decoration:none;letter-spacing:.06em}.brand span{color:#fff;background:var(--dark);border-radius:7px;width:32px;height:32px;text-align:center;font:22px/32px system-ui}.mast nav{display:flex;gap:28px;color:var(--muted);font-size:14px}.mast nav a{text-decoration:none}.mast nav a:hover{text-decoration:underline}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding:35px 0 24px}.eyebrow{color:var(--teal);font-size:14px;font-weight:750;letter-spacing:.06em;margin:0 0 8px}.hero h1{font-size:clamp(33px,4.2vw,59px);letter-spacing:-.045em;line-height:1.15;margin:0;color:var(--dark)}.lead{font-size:17px;color:var(--muted);margin:10px 0 0}.demo-note{font-size:13px;line-height:1.65;color:var(--muted);text-align:right;margin:0 0 2px;white-space:nowrap}.mobile-break{display:none}.workspace{display:grid;grid-template-columns:292px minmax(0,1fr);gap:22px;align-items:stretch}.settings,.results,.monthly,.assistant{border:1px solid var(--line);background:var(--surface);border-radius:13px}.settings{padding:22px 20px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px}h2{font-size:21px;margin:0;color:var(--dark);line-height:1.35}h3{font-size:16px;color:var(--dark);margin:0}.text-button{padding:3px 0;color:var(--teal);background:transparent;border:0;font-weight:700;text-align:left;font-size:14px}.text-button:hover{text-decoration:underline}.settings form{margin-top:17px}.input-field{margin-bottom:13px;min-width:0}.input-field label,.assistant label{display:block;font-size:14px;font-weight:750;margin:0 0 6px}.input-wrap{display:flex;position:relative;align-items:center}.input-wrap input{width:100%;border-radius:8px;border:1px solid #b9c9c4;padding:8px 33px 8px 12px;background:#fcfdfb;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;min-height:42px;appearance:textfield}.input-wrap input::-webkit-inner-spin-button{appearance:none}.input-wrap span{position:absolute;right:12px;font-size:13px;color:var(--muted);pointer-events:none}.month-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{color:var(--muted);font-size:13px;margin:4px 0 0}.error{color:#8e2921;font-size:14px;font-weight:700;margin:10px 0 0}.results{overflow:hidden}.results-head{background:var(--dark);padding:16px 22px 15px;color:#d3ede6}.results-head h2{color:#fff}.results-head p{margin:5px 0 0;font-size:14px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:16px 22px 15px;gap:16px}.metric{border-left:3px solid var(--scenario);padding:1px 0 0 12px;min-width:0}.metric .name{font-size:13px;color:var(--muted);margin:0 0 3px}.metric .value{font-size:clamp(24px,2.65vw,40px);font-weight:850;color:var(--dark);letter-spacing:-.045em;line-height:1.2;margin:0;font-variant-numeric:tabular-nums}.metric .meta{font-size:12px;color:var(--muted);line-height:1.55;margin:5px 0 0}.chart-block{margin:0 22px;padding:13px 0 12px;border-top:1px solid var(--line)}.chart-unit{font-size:12px;color:var(--muted)}canvas{display:block;width:100%;height:193px;margin-top:4px}.chart-note{margin:3px 0 0;font-size:13px;color:var(--muted)}.monthly{margin-top:16px}.monthly summary,.assistant details summary{font-weight:750;color:var(--teal);cursor:pointer;padding:13px 18px}.scroll-table{overflow:auto;padding:0 18px 14px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid #e4ebe7;text-align:right}th{background:#eef4f1;color:var(--dark)}th:nth-child(2),td:nth-child(2){text-align:left}.negative{color:#a0392a}.assistant{margin-top:26px;padding:22px}.assistant-intro p{margin:6px 0}.assistant-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:15px}.assistant textarea{width:100%;display:block;resize:vertical;border:1px solid #b9c9c4;border-radius:8px;background:#fcfdfb;padding:9px 11px;font-size:14px;color:var(--ink);margin:0 0 8px}.assistant details{margin-top:10px}.assistant details summary{padding:8px 0}.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.secondary,.primary{border-radius:7px;padding:7px 12px;font-weight:750;font-size:14px}.secondary{border:1px solid #9cbbb2;background:#f0f8f4;color:var(--teal)}.primary{color:#fff;background:var(--teal);border:1px solid var(--teal)}.proposal{margin-top:13px;padding:10px 14px;border-radius:8px;background:#eef4f1}.proposal p,.proposal ul{margin:4px 0}.proposal .primary{margin-top:6px}.foot{padding:23px 0 38px;color:var(--muted);max-width:80ch}.foot h2{font-size:18px}.foot p{margin:6px 0;font-size:14px}
+@media(max-width:900px){.shell{padding:0 24px}.workspace{grid-template-columns:245px minmax(0,1fr);gap:14px}.metrics{padding-left:14px;padding-right:14px;gap:7px}.chart-block{margin:0 14px}.metric{padding-left:8px}}
+@media(max-width:700px){.shell{padding:0 16px}.mast nav{gap:12px;font-size:12px}.mast-inner{min-height:54px}.mast nav a:last-child{display:none}.hero{padding-top:23px;align-items:flex-start}.demo-note{display:none}.mobile-break{display:initial}.workspace,.assistant-grid{grid-template-columns:1fr}.settings{padding:15px}.settings form{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:11px}.month-inputs{grid-column:1/-1}.input-field{margin-bottom:0}.settings form>.hint{align-self:center}.metrics{gap:7px}.metric .value{font-size:25px}.metric .name{font-size:12px}.results-head{padding-left:14px}.assistant{padding:15px}canvas{height:173px}}
+</style>
+</head>
+<body>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a class="brand" href="#top"><span aria-hidden="true">▥</span> 家庭現金流</a>
+      <nav aria-label="頁面章節"><a href="#calculator">情境試算</a><a href="#assistant">AI 欄位助理</a><a href="#scope">模型說明</a></nav>
+    </div>
+  </header>
+  <main class="shell" id="top">
+    <section class="hero" aria-labelledby="title">
+      <div><p class="eyebrow">急性淋巴性白血病（ALL）家庭示範</p><h1 id="title">理賠晚到，<br class="mobile-break">家裡要多備多少？</h1>
+      <p class="lead">比較確診後第一年，三種保險給付情境的現金餘額及最高缺口。</p></div>
+      <p class="demo-note">虛構案例<br>金額單位為新台幣元</p>
+    </section>
+    <section class="workspace" id="calculator" aria-label="家庭現金流試算">
+      <section class="settings" aria-labelledby="settings-title">
+        <div class="section-head"><h2 id="settings-title">試算設定</h2><button type="button" class="text-button" id="reset">恢復示範值</button></div>
+        <form id="settings-form" autocomplete="off" novalidate>
+          <div class="input-field"><label for="initialCash">期初可用現金</label><div class="input-wrap"><input id="initialCash" name="initialCash" type="number" min="0" max="10000000" step="1" required><span>元</span></div></div>
+          <div class="input-field"><label for="benefit">兩案共同理賠額</label><div class="input-wrap"><input id="benefit" name="benefit" type="number" min="0" max="10000000" step="1" required><span>元</span></div></div>
+          <div class="month-inputs">
+            <div class="input-field"><label for="earlyMonth">方案 A 入帳月</label><div class="input-wrap"><input id="earlyMonth" name="earlyMonth" type="number" min="1" max="12" step="1" required><span>月</span></div></div>
+            <div class="input-field"><label for="lateMonth">方案 B 入帳月</label><div class="input-wrap"><input id="lateMonth" name="lateMonth" type="number" min="1" max="12" step="1" required><span>月</span></div></div>
+          </div>
+          <div class="input-field"><label for="extraMonthly">每月額外照護與交通費</label><div class="input-wrap"><input id="extraMonthly" name="extraMonthly" type="number" min="0" max="1000000" step="1" required><span>元</span></div></div>
+          <p class="hint">額外照護與交通費會加到三案每月的示範支出。</p>
+        </form>
+        <p class="error" id="input-error" role="status" hidden></p>
+      </section>
+      <section class="results" id="results" aria-labelledby="results-title">
+        <div class="results-head"><div><h2 id="results-title">最高月底資金缺口</h2><p id="difference" aria-live="polite"></p></div></div>
+        <div class="metrics" id="metrics"></div>
+        <div class="chart-block"><div class="section-head"><h3>每月底現金餘額</h3><span class="chart-unit">新台幣千元</span></div>
+          <canvas id="chart" role="img" aria-label="三種情境的每月底現金餘額。完整數值可在下方逐月明細查看。"></canvas>
+          <p class="chart-note" id="chart-note"></p>
+        </div>
+      </section>
+    </section>
+    <details id="monthly" class="monthly"><summary>查看 12 個月收支與餘額</summary><div class="scroll-table"><table id="month-table" aria-label="逐月收支與三方案月底餘額"></table></div></details>
+    <section class="assistant" id="assistant" aria-labelledby="assistant-title">
+      <div class="assistant-intro"><h2 id="assistant-title">AI 欄位助理</h2><p>用一句話描述想試算的改動。把提示貼到 ChatGPT，再把 JSON 回覆帶回來檢查。套用前可以看到改了哪些欄位。</p><p class="hint">請使用虛構情境。頁面本身無網路請求，外部 AI 由你自行開啟。</p></div>
+      <div class="assistant-grid">
+        <div><label for="request">你想改什麼？</label><textarea id="request" rows="3" maxlength="400">理賠金額維持六萬元，方案 B 延到第 4 個月入帳，其他設定照舊。</textarea><button id="make-prompt" type="button" class="secondary">準備 AI 提示</button></div>
+        <div><label for="response">貼回 AI 的 JSON 回覆</label><textarea id="response" rows="3" maxlength="2400" spellcheck="false" placeholder='{"changes":{"lateMonth":4},"questions":[]}'></textarea><div class="actions"><button id="validate" type="button" class="secondary">檢查回覆</button><button id="sample-response" type="button" class="text-button">載入離線示範回覆</button></div></div>
+      </div>
+      <details id="prompt-area" hidden><summary>可複製的 AI 提示</summary><textarea id="prompt" rows="8" readonly aria-label="AI 提示文字"></textarea><button type="button" class="secondary" id="copy">複製提示</button><p class="hint" id="copy-note" role="status"></p></details>
+      <p id="sample-note" class="hint" hidden>已載入預存的 AI 回覆樣本。它對應預設 6 萬元與第 3 月入帳的展示設定。</p>
+      <div class="proposal" id="proposal" hidden><p id="proposal-status" role="status"></p><ul id="proposal-list"></ul><button type="button" id="apply" class="primary" hidden>確認並套用</button></div>
+    </section>
+    <section class="foot" id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title">模型與資料範圍</h2>
+      <p>逐月累加實領收入與已入帳給付，再扣除當月支出。最低所需期初現金是期間內最大的累計淨流出，且至少為零。額外缺口是所需期初現金減去現有期初現金，低於零時以零計。</p>
+      <p>示範金額、治療階段和理賠月份取自 Excel 虛構案例。結果使用月底精度，只涵蓋確診後 12 個月。理賠資格、實際醫療費與全體病患的短缺機率另需資料。</p>
+    </section>
+  </main>
+  <script>(function exposeModel(root) {
+  'use strict';
+
+  const deduction = [6000, 4000, 3000, 1000, 1000, 1000, 500, 500, 500, 500, 500, 500];
+  const medical = [18000, 12000, 5000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000];
+  const transport = [2000, 2000, 1000, 1000, 1000, 1000, 500, 500, 500, 500, 500, 500];
+  const care = [4000, 2000, 1000, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  const sample = Object.freeze(deduction.map((lostIncome, i) => Object.freeze({
+    month: i + 1,
+    stage: i === 0 ? '誘導' : i < 6 ? '鞏固／強化' : '維持',
+    income: 60000 - lostIncome,
+    expense: 60000 + medical[i] + transport[i] + care[i],
+  })));
+
+  const defaults = Object.freeze({ initialCash: 10000, benefit: 60000, earlyMonth: 2, lateMonth: 3, extraMonthly: 0 });
+  const fields = Object.freeze({
+    initialCash: { label: '期初可用現金', min: 0, max: 10000000, unit: '元' },
+    benefit: { label: '兩案共同理賠額', min: 0, max: 10000000, unit: '元' },
+    earlyMonth: { label: '方案 A 入帳月', min: 1, max: 12, unit: '月' },
+    lateMonth: { label: '方案 B 入帳月', min: 1, max: 12, unit: '月' },
+    extraMonthly: { label: '每月額外照護與交通費', min: 0, max: 1000000, unit: '元' },
+  });
+
+  function validateField(key, value) {
+    const field = fields[key];
+    if (!Object.hasOwn(fields, key)) throw new Error('含有未支援的欄位。');
+    if (!Number.isInteger(value) || value < field.min || value > field.max) {
+      throw new Error(field.label + '須為 ' + field.min.toLocaleString('zh-TW') + ' 至 ' + field.max.toLocaleString('zh-TW') + ' 的整數。');
+    }
+  }
+
+  function model(input, base = sample) {
+    for (const key of Object.keys(fields)) validateField(key, input[key]);
+    const scenarios = [
+      { id: 'none', name: '無商保', month: null },
+      { id: 'early', name: '方案 A', month: input.earlyMonth },
+      { id: 'late', name: '方案 B', month: input.lateMonth },
+    ];
+    return scenarios.map(scenario => {
+      let net = 0;
+      let reserve = 0;
+      let firstShortMonth = null;
+      let peakGapMonth = null;
+      let peakGap = 0;
+      const rows = base.map(row => {
+        const payout = row.month === scenario.month ? input.benefit : 0;
+        const expense = row.expense + input.extraMonthly;
+        net += row.income + payout - expense;
+        const balance = input.initialCash + net;
+        const gap = Math.max(0, -balance);
+        reserve = Math.max(reserve, -net);
+        if (gap > 0 && firstShortMonth === null) firstShortMonth = row.month;
+        if (gap > peakGap) {
+          peakGap = gap;
+          peakGapMonth = row.month;
+        }
+        return { ...row, expense, payout, balance, gap };
+      });
+      return { ...scenario, rows, reserve, firstShortMonth, peakGapMonth, peakGap, finalBalance: rows.at(-1).balance };
+    });
+  }
+
+  function parseProposal(text) {
+    if (typeof text !== 'string' || text.length > 2400) throw new Error('貼上的 JSON 不可超過 2,400 字。');
+    const cleaned = text.trim().replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i, '$1');
+    let data;
+    try { data = JSON.parse(cleaned); }
+    catch { throw new Error('讀不到有效 JSON。請只貼 AI 回覆裡的一個 JSON 物件。'); }
+    const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+    if (!isRecord(data) || Object.keys(data).length !== 2 || !Object.hasOwn(data, 'changes') || !Object.hasOwn(data, 'questions') || !isRecord(data.changes) || !Array.isArray(data.questions)) {
+      throw new Error('JSON 必須包含 changes 物件與 questions 陣列。');
+    }
+    if (data.questions.length > 5 || data.questions.some(q => typeof q !== 'string' || !q.trim() || q.length > 120)) {
+      throw new Error('釐清問題最多 5 題，每題須為 1 到 120 字。');
+    }
+    for (const [key, value] of Object.entries(data.changes)) validateField(key, value);
+    if (Object.keys(data.changes).length === 0 && data.questions.length === 0) {
+      throw new Error('AI 回覆沒有提出修改或釐清問題。');
+    }
+    return data;
+  }
+
+  const api = { defaults, fields, sample, model, parseProposal };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.CashflowDemo = api;
+})(globalThis);
+</script>
+  <script>(function runDemo() {
+  'use strict';
+  const { defaults, fields, model, parseProposal } = globalThis.CashflowDemo;
+  const el = id => document.getElementById(id);
+  const keys = Object.keys(fields);
+  const colors = ['#627477', '#157e69', '#a84530'];
+  const format = new Intl.NumberFormat('zh-TW');
+  const money = amount => format.format(amount) + ' 元';
+  const month = value => value === null ? '無缺口' : '第 ' + value + ' 月';
+  let series = null;
+  let pending = null;
+
+  function getSettings() {
+    return Object.fromEntries(keys.map(key => [key, el(key).value.trim() === '' ? null : el(key).valueAsNumber]));
+  }
+
+  function putSettings(values) {
+    for (const [key, value] of Object.entries(values)) el(key).value = value;
+  }
+
+  function node(tag, text, className) {
+    const entry = document.createElement(tag);
+    entry.textContent = text;
+    if (className) entry.className = className;
+    return entry;
+  }
+
+  function drawChart() {
+    if (!series) return;
+    const canvas = el('chart');
+    const box = canvas.getBoundingClientRect();
+    if (box.width < 120 || box.height < 80) return;
+    const width = box.width;
+    const height = box.height;
+    const pixels = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * pixels);
+    canvas.height = Math.round(height * pixels);
+    const ctx = canvas.getContext('2d');
+    ctx.scale(pixels, pixels);
+    const left = 56, right = width - 13, top = 10, bottom = height - 25;
+    const values = series.flatMap(scenario => scenario.rows.map(row => row.balance / 1000));
+    const extent = Math.max(...values, 0) - Math.min(...values, 0);
+    const step = Math.max(5, Math.ceil(extent / 20) * 5);
+    const low = Math.min(0, Math.floor(Math.min(...values) / step) * step);
+    const high = Math.max(step, Math.ceil(Math.max(...values) / step) * step);
+    const x = i => left + (right - left) * i / 11;
+    const y = value => top + (high - value) * (bottom - top) / (high - low);
+    ctx.font = '12px Microsoft JhengHei, system-ui';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'right';
+    for (let value = low; value <= high; value += step) {
+      ctx.beginPath(); ctx.moveTo(left, y(value)); ctx.lineTo(right, y(value));
+      ctx.strokeStyle = value === 0 ? '#839a96' : '#dce5e1';
+      ctx.setLineDash(value === 0 ? [5, 4] : []); ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = '#52676a'; ctx.fillText(format.format(value), left - 7, y(value));
+    }
+    ctx.setLineDash([]); ctx.textAlign = 'center';
+    for (let i = 0; i < 12; i++) ctx.fillText(String(i + 1), x(i), bottom + 14);
+    series.forEach((scenario, i) => {
+      ctx.beginPath(); ctx.lineWidth = i === 0 ? 1.8 : 2.4; ctx.strokeStyle = colors[i];
+      ctx.setLineDash(i === 0 ? [5, 4] : []);
+      scenario.rows.forEach((row, index) => {
+        if (index === 0) ctx.moveTo(x(index), y(row.balance / 1000));
+        else ctx.lineTo(x(index), y(row.balance / 1000));
+      });
+      ctx.stroke(); ctx.setLineDash([]);
+      if (scenario.peakGapMonth !== null) {
+        ctx.beginPath(); ctx.fillStyle = colors[i];
+        ctx.arc(x(scenario.peakGapMonth - 1), y(-scenario.peakGap / 1000), 4, 0, 2 * Math.PI); ctx.fill();
+      }
+    });
+  }
+
+  function displayResults() {
+    try { series = model(getSettings()); }
+    catch (error) {
+      series = null;
+      el('results').hidden = true;
+      el('monthly').hidden = true;
+      el('input-error').hidden = false;
+      el('input-error').textContent = error.message;
+      return;
+    }
+    el('results').hidden = false;
+    el('monthly').hidden = false;
+    el('input-error').hidden = true;
+    const [, a, b] = series;
+    const delta = b.peakGap - a.peakGap;
+    el('difference').textContent = delta === 0 ? '方案 A 與 B 的最高缺口相同。' : '方案 B 比方案 A ' + (delta > 0 ? '多需要 ' : '少需要 ') + money(Math.abs(delta)) + '。';
+    el('chart-note').textContent = '虛線標出餘額 0 元。方案 A 與 B 的第 12 月底餘額均為 ' + money(a.finalBalance) + '。';
+    el('metrics').replaceChildren(...series.map((scenario, i) => {
+      const item = node('div', '', 'metric');
+      item.dataset.scenario = scenario.id;
+      item.style.setProperty('--scenario', colors[i]);
+      item.append(node('p', scenario.name + (scenario.month === null ? '' : ' · ' + month(scenario.month) + '入帳'), 'name'),
+        node('p', money(scenario.peakGap), 'value'),
+        node('p', '最高缺口首次出現 ' + month(scenario.peakGapMonth), 'meta'),
+        node('p', '期初總需 ' + money(scenario.reserve), 'meta'));
+      return item;
+    }));
+    const table = el('month-table');
+    const header = node('thead', '');
+    const line = node('tr', '');
+    line.append(...['月次', '治療階段', '實領收入', '支出', '無商保', '方案 A', '方案 B'].map(v => node('th', v)));
+    header.append(line);
+    const body = node('tbody', '');
+    series[0].rows.forEach((row, index) => {
+      const tr = node('tr', '');
+      tr.append(...[row.month, row.stage, format.format(row.income), format.format(row.expense)].map(v => node('td', v)));
+      tr.append(...series.map(s => {
+        const value = s.rows[index].balance;
+        return node('td', format.format(value), value < 0 ? 'negative' : '');
+      }));
+      body.append(tr);
+    });
+    table.replaceChildren(header, body);
+    drawChart();
+  }
+
+  function clearProposal() {
+    pending = null;
+    el('proposal').hidden = true;
+    el('apply').hidden = true;
+  }
+
+  el('settings-form').addEventListener('submit', event => event.preventDefault());
+  el('settings-form').addEventListener('input', () => { clearProposal(); displayResults(); });
+  el('reset').addEventListener('click', () => { putSettings(defaults); clearProposal(); displayResults(); });
+  el('request').addEventListener('input', () => { el('prompt-area').hidden = true; });
+  el('make-prompt').addEventListener('click', () => {
+    const request = el('request').value.trim();
+    el('prompt-area').hidden = false;
+    el('prompt-area').open = true;
+    if (!request) { el('prompt').value = ''; el('copy-note').textContent = '請先輸入情境描述。'; return; }
+    const definitions = keys.map(k => k + '＝' + fields[k].label + '（' + fields[k].min + ' 到 ' + fields[k].max + '）').join('、');
+    el('prompt').value = [
+      '把虛構家庭現金流的中文描述轉為欄位更新。只輸出一個 JSON 物件，格式為 {"changes":{},"questions":[]}。',
+      '欄位只允許 ' + definitions + '，值必須為整數。只回傳明確要求改動且與目前值不同的欄位。',
+      '有歧義或缺資料時，把問題放進 questions，changes 留空。不要執行試算、猜測數值或給予醫療或保單建議。',
+      '目前欄位值 ' + JSON.stringify(getSettings()) + '。',
+      '待解析的使用者描述 ' + JSON.stringify(request),
+    ].join('\n');
+    el('copy-note').textContent = '請只將虛構數據貼到外部 AI。';
+  });
+  el('copy').addEventListener('click', async () => {
+    if (!el('prompt').value) return;
+    try {
+      await navigator.clipboard.writeText(el('prompt').value);
+      el('copy-note').textContent = '已複製。可貼到 ChatGPT。';
+    } catch {
+      el('prompt').focus(); el('prompt').select();
+      el('copy-note').textContent = '提示已選取。按 Ctrl+C 或 ⌘C 複製。';
+    }
+  });
+  el('response').addEventListener('input', () => { clearProposal(); el('sample-note').hidden = true; });
+  el('sample-response').addEventListener('click', () => {
+    el('response').value = '{"changes":{"lateMonth":4},"questions":[]}';
+    el('sample-note').hidden = false;
+    clearProposal();
+  });
+  el('validate').addEventListener('click', () => {
+    clearProposal();
+    el('proposal').hidden = false;
+    el('proposal-list').replaceChildren();
+    try {
+      const proposal = parseProposal(el('response').value);
+      if (proposal.questions.length) {
+        el('proposal-status').textContent = '需要先釐清下列問題。';
+        el('proposal-list').append(...proposal.questions.map(q => node('li', q)));
+        return;
+      }
+      const current = getSettings();
+      const changes = Object.entries(proposal.changes).filter(([key, value]) => current[key] !== value);
+      if (!changes.length) { el('proposal-status').textContent = '目前設定已是建議值。'; return; }
+      pending = Object.fromEntries(changes);
+      model({ ...current, ...pending });
+      el('proposal-status').textContent = '欄位已通過格式檢查。請核對語意後再套用。';
+      el('proposal-list').append(...changes.map(([key, value]) => node('li', fields[key].label + '從 ' + (current[key] == null ? '空白' : format.format(current[key])) + ' 改為 ' + format.format(value) + ' ' + fields[key].unit)));
+      el('apply').hidden = false;
+    } catch (error) {
+      pending = null;
+      el('proposal-status').textContent = error.message;
+    }
+  });
+  el('apply').addEventListener('click', () => {
+    if (!pending) return;
+    putSettings(pending); clearProposal(); displayResults();
+    el('results-title').setAttribute('tabindex', '-1');
+    el('results-title').focus();
+  });
+
+  putSettings(defaults);
+  displayResults();
+  new ResizeObserver(drawChart).observe(el('chart'));
+})();
+</script>
+</body>
+</html>

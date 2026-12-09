@@ -66,6 +66,9 @@ export function updateIncomeFormulas(workbook) {
   const months = "BCDEFGHIJKLM";
   for (const [index, col] of Array.from(months).entries()) {
     const previous = months[index - 1];
+    // Materialize shared payment formulas so they survive XLSX import and export.
+    setFormula(col + 32, `=IF(${col}$14=$E$11,$B$11,0)`);
+    setFormula(col + 36, `=IF(${col}$14=$H$11,$B$11,0)`);
     setFormula(col + 19,
       `=IF(ISNUMBER(${col}18),${col}18,IF(COUNT(${col}16:${col}17)=2,${col}16-${col}17,"收入待填"))`);
     setFormula(col + 25, `=SUM(${col}20:${col}24)`);
