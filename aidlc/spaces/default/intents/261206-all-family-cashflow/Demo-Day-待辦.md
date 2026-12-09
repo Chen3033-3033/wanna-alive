@@ -25,7 +25,7 @@
 |---|---|---|
 | 專案簡報 | ALL-Demo-Pitch.pdf（7 頁） | 本機已備妥，待上傳 |
 | Demo 影片 | 3–5 分鐘實機操作 MP4 | 待錄製、上傳與試播 |
-| 可操作作品 | ALL-Demo-Day-Kit.zip，下載解壓後開啟 ALL-Demo.html | 本機版已驗收，待上傳 |
+| 可操作作品 | ALL-Demo-Day-Kit.zip，完整解壓後雙擊 00-Start-Demo.html，直接開啟簡報中的 2 年療程、手上 15,000 元家庭 | 本機版已驗收，待上傳 |
 | 系統邊界與關鍵截圖 | System-Boundaries.pdf（1 頁）與 backup 內五張 PNG | 本機已備妥，待上傳 |
 
 ### 七分鐘現場彩排時間表
